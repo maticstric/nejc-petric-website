@@ -1,0 +1,49 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+type Item = {
+  text: string;
+  image?: ImageMetadata;
+  href?: string;
+};
+
+type Spans = { col: number; row: number };
+
+interface Props {
+  items: Item[];
+}
+
+function getSpans(width?: number, height?: number): Spans {
+  if (!width || !height) return { col: 1, row: 1 };
+
+  const ratio = width / height;
+  const isTall = ratio < 1;
+  const biggerThanOneRatio = isTall ? height / width : ratio; // always >= 1
+
+  const aspect = Math.round(biggerThanOneRatio)
+
+  return isTall ? { col: 1, row: aspect } : { col: aspect, row: 1 };
+}
+const { items } = Astro.props;
+---
+<div class="@container lg:pt-15 pt-5 p-10 ">
+  <div class="grid grid-flow-dense [--cols:2] md:[--cols:3] lg:[--cols:4] [--gap:4rem]
+              grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-(--gap)
+              auto-rows-[calc((100cqw-(var(--cols)-1)*var(--gap))/var(--cols))]">
+    {items.map((item) => {
+      const { col, row } = getSpans(item.image?.width, item.image?.height);
+      const AOrDiv = item.href ? "a" : "div";
+      return (
+        <AOrDiv href={item.href} class="bg-gray-200" style={`grid-column: span min(${col}, var(--cols)); grid-row: span ${row};`}>
+          {item.image && (
+            <Image src={item.image} alt={item.text} class="h-full w-auto object-contain mx-auto" />
+          )}
+          {!item.image && (
+            <p>{item.text}</p>
+          )}
+        </AOrDiv>
+      );
+    })}
+  </div>
+</div>

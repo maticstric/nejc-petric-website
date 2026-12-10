@@ -52,7 +52,7 @@ const { height = 'Nejc Petrič' } = Astro.props;
     cursor.style.opacity = '1';
 	});
 
-	document.querySelectorAll('a').forEach((el) => {
+	document.querySelectorAll('a, img').forEach((el) => {
 		el.addEventListener('mouseenter', () => {
       cursor.classList.add('spin');
 		});

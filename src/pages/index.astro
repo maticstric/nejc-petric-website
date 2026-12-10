@@ -1,10 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro'
-import ImageGrid from '../components/ImageGrid.astro'
+import Gallery from '../components/Gallery.astro'
+
+import test01 from "../assets/images/test-01.jpg";
+import test02 from "../assets/images/test-02.jpg";
+import test03 from "../assets/images/test-03.jpg";
+import test04 from "../assets/images/test-04.jpg";
+import test05 from "../assets/images/test-05.jpg";
+import test06 from "../assets/images/test-06.jpg";
+import test07 from "../assets/images/test-07.jpg";
+import test08 from "../assets/images/test-08.jpg";
+
+const items = [
+  { text: "First drawing", image: test01, href: `${import.meta.env.BASE_URL}/circle` },
+  { text: "Third drawing", image: test02 },
+  { text: "Second drawing", image: test03 },
+  { text: "Third drawing", image: test04 },
+  { text: "Third drawing", image: test05 },
+  { text: "Third drawing", image: test06 },
+  { text: "Third drawing", image: test07 },
+  { text: "Third drawing", image: test08 },
+];
 ---
 
 <Layout>
   <Header />
-  <ImageGrid />
+  <Gallery items={items}/>
 </Layout>
