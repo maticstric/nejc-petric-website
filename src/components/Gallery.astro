@@ -28,7 +28,7 @@ function getSpans(width?: number, height?: number): Spans {
 const { items } = Astro.props;
 ---
 <div class="@container lg:pt-15 pt-5 p-10 ">
-  <div class="grid grid-flow-dense [--cols:2] md:[--cols:3] lg:[--cols:4] [--gap:10rem]
+  <div class="grid grid-flow-dense [--cols:2] md:[--cols:3] lg:[--cols:4] [--gap:5rem]
               grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-(--gap)
               auto-rows-[calc((100cqw-(var(--cols)-1)*var(--gap))/var(--cols))]">
     {items.map((item) => {
