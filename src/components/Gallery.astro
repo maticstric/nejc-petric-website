@@ -35,12 +35,12 @@ const { items } = Astro.props;
       const { col, row } = getSpans(item.image?.width, item.image?.height);
       const AOrDiv = item.href ? "a" : "div";
       return (
-        <AOrDiv href={item.href} class="bg-gray-200" style={`grid-column: span min(${col}, var(--cols)); grid-row: span ${row};`}>
+        <AOrDiv href={item.href} class="flex items-center justify-center" style={`grid-column: span min(${col}, var(--cols)); grid-row: span ${row};`}>
           {item.image && (
             <Image src={item.image} alt={item.text} class="h-full w-auto object-contain mx-auto" />
           )}
           {!item.image && (
-            <p>{item.text}</p>
+            <p class="text-xl text-justify">{item.text}</p>
           )}
         </AOrDiv>
       );
