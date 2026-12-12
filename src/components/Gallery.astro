@@ -27,20 +27,20 @@ function getSpans(width?: number, height?: number): Spans {
 }
 const { items } = Astro.props;
 ---
-<div class="@container lg:pt-15 pt-5 p-10 ">
-  <div class="grid grid-flow-dense [--cols:2] md:[--cols:3] lg:[--cols:4] [--gap:5rem]
+<div class="@container px-10 pb-10">
+  <div class="grid grid-flow-dense [--cols:2] md:[--cols:3] lg:[--cols:4] [--gap:2rem] md:[--gap:4rem] lg:[--gap:5rem]
               grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-(--gap)
               auto-rows-[calc((100cqw-(var(--cols)-1)*var(--gap))/var(--cols))]">
     {items.map((item) => {
       const { col, row } = getSpans(item.image?.width, item.image?.height);
       const AOrDiv = item.href ? "a" : "div";
       return (
-        <AOrDiv href={item.href} class="flex items-center justify-center" style={`grid-column: span min(${col}, var(--cols)); grid-row: span ${row};`}>
+        <AOrDiv href={item.href} class="@container flex items-center justify-center" style={`grid-column: span min(${col}, var(--cols)); grid-row: span ${row};`}>
           {item.image && (
             <Image src={item.image} alt={item.text} class="h-full w-auto object-contain mx-auto" />
           )}
           {!item.image && (
-            <p class="text-xl text-justify">{item.text}</p>
+            <p class="text-[7cqw] text-justify">{item.text}</p>
           )}
         </AOrDiv>
       );
