@@ -30,6 +30,14 @@
     transition: transform 0.2s;
   }
 
+  #cursor:after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    backdrop-filter: invert(100%);
+    opacity: 0;
+  }
+
   #cursor .line {
     position: absolute;
     background: black;
@@ -65,24 +73,28 @@
   }
 
   #cursor.hover .up {
-    bottom: calc(100% + 10px);
+    bottom: calc(100% + 12px);
   }
 
   #cursor.hover .down {
-    top: calc(100% + 10px);
+    top: calc(100% + 12px);
   }
 
   #cursor.hover .left {
-    right: calc(100% + 10px);
+    right: calc(100% + 12px);
   }
 
   #cursor.hover .right {
-    left: calc(100% + 10px);
+    left: calc(100% + 12px);
   }
 
   #cursor.hover::before {
-    backdrop-filter: invert(100%);
     transform: rotate(45deg) scale(0.8);
+  }
+
+  #cursor.hover::after {
+    opacity: 1;
+    transform: rotate(45deg);
   }
 
   /* Ignore on phone */
