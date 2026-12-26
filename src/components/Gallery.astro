@@ -26,9 +26,20 @@ function getSpans(width?: number, height?: number): Spans {
   return isTall ? { col: 1, row: aspect } : { col: aspect, row: 1 };
 }
 const { items } = Astro.props;
+/*
+  <div class="grid grid-flow-dense [--gap:4rem] md:[--gap:5rem] lg:[--gap:8.5rem]
+              grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-(--gap)
+              auto-rows-[calc((100cqw-(var(--cols)-1)*var(--gap))/var(--cols))]">
+              */
 ---
 <div class="@container px-10 pb-10">
-  <div class="grid grid-flow-dense [--cols:2] md:[--cols:3] lg:[--cols:4] [--gap:5rem] md:[--gap:8rem] lg:[--gap:9rem]
+  <div class="grid
+              [--ratio:0.6]
+              [--cols:2]
+              md:[--cols:3]
+              lg:[--cols:4]
+              [--cell:calc(100cqw/(var(--cols)+(var(--cols)-1)*var(--ratio)))]
+              [--gap:calc(var(--cell)*var(--ratio))]
               grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-(--gap)
               auto-rows-[calc((100cqw-(var(--cols)-1)*var(--gap))/var(--cols))]">
     {items.map((item) => {
