@@ -6,6 +6,7 @@ type Item = {
   text: string;
   image?: ImageMetadata;
   href?: string;
+  expandable?: boolean;
 };
 
 type Spans = { col: number; row: number };
@@ -25,15 +26,11 @@ function getSpans(width?: number, height?: number): Spans {
 
   return isTall ? { col: 1, row: aspect } : { col: aspect, row: 1 };
 }
+
 const { items } = Astro.props;
-/*
-  <div class="grid grid-flow-dense [--gap:4rem] md:[--gap:5rem] lg:[--gap:8.5rem]
-              grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-(--gap)
-              auto-rows-[calc((100cqw-(var(--cols)-1)*var(--gap))/var(--cols))]">
-              */
 ---
 <div class="@container px-10 pb-10">
-  <div class="grid
+  <div class="grid grid-flow-dense
               [--ratio:0.6]
               [--cols:2]
               md:[--cols:3]
@@ -44,17 +41,40 @@ const { items } = Astro.props;
               auto-rows-[calc((100cqw-(var(--cols)-1)*var(--gap))/var(--cols))]">
     {items.map((item) => {
       const { col, row } = getSpans(item.image?.width, item.image?.height);
-      const AOrDiv = item.href ? "a" : "div";
+      const AOrDivOrButton = item.href ? "a" : item.expandable ? "button" : "div";
+
       return (
-        <AOrDiv href={item.href} class="@container flex items-center justify-center" style={`grid-column: span min(${col}, var(--cols)); grid-row: span ${row};`}>
+        <AOrDivOrButton href={item.href} class="@container flex items-center justify-center" style={`grid-column: span min(${col}, var(--cols)); grid-row: span ${row};`}>
           {item.image && (
             <Image src={item.image} alt={item.text} class="h-full w-full object-cover" />
           )}
           {!item.image && (
             <p class="text-[7cqw] text-justify">{item.text}</p>
           )}
-        </AOrDiv>
+        </AOrDivOrButton>
       );
     })}
   </div>
+  <dialog id="popup" class="p-7 sm:p-18 size-full max-h-none max-w-none bg-white/10 backdrop-invert backdrop-blur-xs">
+    <img alt="" class="h-full w-full object-contain" />
+  </dialog>
 </div>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#popup')!;
+  console.log(dialog)
+  const dialogImage = dialog.querySelector('img')!;
+  console.log(dialogImage)
+
+	document.querySelectorAll('button').forEach((el) => {
+		el.addEventListener('click', () => {
+      const img = el.querySelector('img')!;
+      console.log(img)
+      dialogImage.src = img.src;
+      dialogImage.alt = img.alt;
+      dialog.showModal();
+		});
+	});
+
+  dialog.onclick = () => dialog.close();
+</script>
